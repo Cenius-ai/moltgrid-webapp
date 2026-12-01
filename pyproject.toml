@@ -1,0 +1,22 @@
+[project]
+name = "moltdgrid"
+version = "1.0.0"
+description = "Shed cycle calendar, feeding schedule grid and vivarium humidity notes for captive snakes."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+moltdgrid = "moltdgrid:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["moltdgrid"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]

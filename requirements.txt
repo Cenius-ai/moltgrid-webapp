@@ -1,0 +1,4 @@
+# MoltGrid has NO runtime dependencies - it is standard library only.
+# pytest is needed only to run the test suite (see INSTALL.md); the range keeps
+# an already-installed pytest 8.x/9.x satisfied so setup never needs the network.
+pytest>=8.0,<10
