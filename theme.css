@@ -1,0 +1,95 @@
+/* MoltGrid - committed design direction: "Dark Precision" (OLED), BRAND register.
+ *
+ * This file is the written source of truth for the committed palette and the
+ * committed font pair. `moltdgrid.py` mirrors every token in its DESIGN mapping
+ * and reads them to build the 24-bit ANSI colour used for the DRY / DUE /
+ * OVERDUE verdict markers (the tool's only surface is the terminal). Keep the
+ * two in step: a token changed in one place and not the other is a defect.
+ *
+ * Tokens are not open to reinterpretation: no second palette, no stock
+ * slate-neutral/blue, no Inter/Roboto/system-ui stack.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Chakra+Petch:wght@400;500;700&display=swap');
+
+:root {
+  /* surfaces */
+  --background: #110a09;
+  --foreground: #f5eeed;
+  --card: #1c1514;
+  --card-foreground: #f5eeed;
+  --muted: #27201e;
+  --muted-foreground: #a69c9a;
+  --secondary: #27201e;
+  --on-secondary: #f5eeed;
+  --border: #342c2a;
+
+  /* action + live data */
+  --accent: #f16935;
+  --on-accent: #111111;
+  --primary: #f16935;
+  --on-primary: #111111;
+  --ring: #f16935;
+  --destructive: #c9302d;
+  --on-destructive: #ffffff;
+
+  /* accent as oklch, for CSS ramps (the hex twin above is what chart and
+     canvas APIs must receive - never an oklch() string) */
+  --accent-oklch: oklch(0.68 0.18 40);
+
+  /* type: Rajdhani Grid */
+  --font-heading: 'Rajdhani', sans-serif;
+  --font-body: 'Chakra Petch', sans-serif;
+
+  /* motion: depth drift, transform/opacity only, always reduced-motion aware */
+  --motion-lift: 200ms;
+  --motion-max: 250ms;
+  --ease: ease-out;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--foreground);
+}
+
+/* Verdict markers - the only place colour is spent, and it means one thing. */
+.mg-due {
+  color: var(--accent);
+}
+
+.mg-overdue,
+.mg-dry {
+  color: var(--destructive);
+}
+
+/* Depth drift: a 2px hover lift, transform + opacity only. */
+.mg-lift {
+  transition: transform var(--motion-lift) var(--ease), opacity var(--motion-lift) var(--ease);
+  will-change: transform;
+}
+
+.mg-lift:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-lift,
+  .mg-lift:hover {
+    transition: none;
+    transform: none;
+  }
+}
